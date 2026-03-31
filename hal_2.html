@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>hal_2</title>
+</head>
+<body>
+  <!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  font-family: Arial;
+  text-align: center;
+  background: #f2f2f2;
+}
+
+h1 {
+  background: #4CAF50;
+  color: white;
+  padding: 15px;
+}
+
+button {
+  padding: 10px;
+  margin: 5px;
+  border: none;
+  background: #333;
+  color: white;
+  border-radius: 5px;
+}
+
+textarea {
+  width: 90%;
+  height: 200px;
+  margin-top: 20px;
+  padding: 10px;
+  border-radius: 10px;
+}
+</style>
+
+</head>
+<body>
+
+<h1>Jadwal Sekolah</h1>
+
+<!-- Tombol hari -->
+<div>
+  <button onclick="loadDay('senin')">Senin</button>
+  <button onclick="loadDay('selasa')">Selasa</button>
+  <button onclick="loadDay('rabu')">Rabu</button>
+  <button onclick="loadDay('kamis')">Kamis</button>
+  <button onclick="loadDay('jumat')">Jumat</button>
+  <button onclick="loadDay('sabtu')">Sabtu</button>
+</div>
+
+<!-- Area edit -->
+<textarea id="area" placeholder="Tulis jadwal di sini..."></textarea><br>
+
+<button onclick="simpan()">💾 Simpan</button>
+
+<script>
+let hariAktif = "senin";
+
+// Load data saat pilih hari
+function loadDay(hari) {
+  hariAktif = hari;
+  let data = localStorage.getItem(hari);
+  document.getElementById("area").value = data ? data : "";
+}
+
+// Simpan data
+function simpan() {
+  let isi = document.getElementById("area").value;
+  localStorage.setItem(hariAktif, isi);
+  alert("Tersimpan!");
+}
+
+// Load default pertama kali
+loadDay("senin");
+</script>
+
+</body>
+</html>
+</body>
+</html>
